@@ -1,0 +1,133 @@
+#tells docker compose that everything under services defines the containers for this application
+services:
+
+#name of service
+  qdrant:
+
+#docker downloads the official qdrant img from dockerhub, latest means get newest version
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+
+#maps container ports to the laptop's ports.
+#format: host:container
+#port 6333 is qdrants rest api, port 6334 is gRRPC (faster binary protocol used by qdrant internally)
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+#connect qdrant_data volume to the folder /qdrant/storage inside container
+#this is to keep the embedded vectors after restarting docker
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: on-failure
+
+#the health check is to check if qdrant is ready
+    healthcheck:
+    #test is the command to run
+    #tcp=transmission control protocol, for communication/ connection
+    #cmd-shell tells docker to run command through shell
+    #/dev/tcp/localhost: opens tcp connection to the host and port, code 0 means success, code 1 is failure
+    #docker reads exit code to check if healthy
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      #interval is to check every 10s
+      interval: 10s
+      #timeout is if check takes more than 5s to respond->fail
+      timeout: 5s
+      #it tries 10 times before giving up
+      retries: 10
+      #wait 20s before starting the checks to give qdrant time to initialize
+      start_period: 20s
+
+  #from my code, not from pre-built img
+  mcp-server:
+    build:
+    #context means docker looks in the specified folder
+      context: ./mcp_server
+      dockerfile: Dockerfile
+    container_name: mcp-server
+    #exposes port 8002 so i can reach mcp server from browser at localhost:8002
+    ports:
+      - "8002:8002"
+    #puts all variables from .env in the container as env variables
+    # the purpose of this is to give the containers thr api keys without hardcoding them in the code
+    env_file: .env
+    #if the container crashes docker automatically restarts it
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8002'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  #agent b with google adk
+  agent-b:
+    build:
+      context: ./agent_b
+      dockerfile: Dockerfile
+    container_name: agent-b
+    ports:
+      - "8001:8001"
+    env_file: .env
+    #adds specific variables + those in .env
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      #qdrant_host tells agent b to find the qdrant at hostname qdrant (service defined prev)
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+
+    #the depends on means that agent b wont start umtil qdrant passes healthcheck
+    #this is to avoid the agent crashing because it tried to connect to qdrant before it was ready
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8001'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  #agent a, langgraph primary agent
+  agent-a:
+    build:
+      context: ./agent_a
+      dockerfile: Dockerfile
+    container_name: agent-a
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+    #tells agent a how to find the other services
+      - AGENT_B_URL=http://agent-b:8001
+      - MCP_SERVER_URL=http://mcp-server:8002
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      agent-b:
+        condition: service_healthy
+      mcp-server:
+        condition: service_healthy
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8000'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - agent-a
+
+volumes:
+  qdrant_data:

@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+google-adk
+qdrant-client
+openai
+httpx
+python-dotenv
+pydantic

@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+langgraph
+langchain
+langchain-openai
+qdrant-client
+openai
+httpx
+python-dotenv
+pydantic
+python-multipart

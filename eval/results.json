@@ -1,0 +1,417 @@
+{
+  "summary": {
+    "total_questions": 20,
+    "retrieval_questions": 17,
+    "generation_questions": 20,
+    "retrieval_metrics": {
+      "avg_precision_at_5": 0.2,
+      "avg_recall_at_5": 1.0,
+      "avg_mrr": 1.0
+    },
+    "generation_metrics": {
+      "avg_faithfulness": 0.84,
+      "avg_correctness": 0.83,
+      "avg_relevance": 0.895
+    },
+    "config_comparison": {
+      "config_a_top_k_3": {
+        "config": "Config A: top_k=3",
+        "top_k": 3,
+        "avg_precision_at_k": 0.33333333333333326,
+        "avg_recall_at_k": 1.0,
+        "mrr": 1.0,
+        "num_questions": 17
+      },
+      "config_b_top_k_5": {
+        "config": "Config B: top_k=5",
+        "top_k": 5,
+        "avg_precision_at_k": 0.20000000000000004,
+        "avg_recall_at_k": 1.0,
+        "mrr": 1.0,
+        "num_questions": 17
+      }
+    }
+  },
+  "detailed_results": [
+    {
+      "id": "Q01",
+      "question": "What is Jeita Grotto and how much does it cost to visit?",
+      "ground_truth": "Jeita Grotto is a network of limestone caves in Keserwan, Mount Lebanon. It costs $18 to visit.",
+      "answer": "Jeita Grotto is a stunning network of limestone caves located in Keserwan, Mount Lebanon. It showcases breathtaking natural formations and is one of Lebanon's most famous tourist attractions, offering both dry and wet tours. The cost to visit Jeita Grotto is $18. \n\nOpening hours are from 9am to 5pm daily, but it is closed on Mondays. It's recommended to arrive early to avoid crowds and enjoy a peaceful experience.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the retrieved context and aligns with the ground truth. It provides a complete response to the question about Jeita Grotto, including its location, features, cost, and additional relevant details."
+      }
+    },
+    {
+      "id": "Q02",
+      "question": "What are the Roman temples at Baalbek and are they a UNESCO site?",
+      "ground_truth": "The Baalbek Roman Temples are among the most important Roman ruins in the world and are a UNESCO World Heritage Site. Entry costs $12.",
+      "answer": "The Baalbek Roman Temples are among the most important Roman ruins in the world, featuring massive stone structures and intricate carvings. Yes, they are a UNESCO World Heritage Site and a testament to ancient engineering. \n\n**Opening hours:** 8am-6pm daily  \n**Price:** $12  \n**Rating:** 4.7/5  \n**Best seasons:** spring, autumn  \n**Tips:** Consider hiring a local guide to enrich your visit with historical insights.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information in the retrieved context and aligns with the ground truth. It correctly identifies the Baalbek Roman Temples as a UNESCO World Heritage Site and provides additional relevant details such as opening hours, price, and tips for visitors."
+      }
+    },
+    {
+      "id": "Q03",
+      "question": "What ski resorts are available in Lebanon?",
+      "ground_truth": "Faraya Mzaar is the largest ski resort in Lebanon, located in Faraya, Mount Lebanon. A ski pass costs $50.",
+      "answer": "The main ski resort available in Lebanon is Faraya Mzaar Ski Resort, which is the largest ski resort in the country. It offers a variety of slopes for all skill levels, stunning views, restaurants, and accommodations for a complete winter experience. \n\n**Practical Tips:**\n- Opening hours: 9am-4pm daily during the winter season.\n- Price: $50 for a ski pass.\n- Best season: Winter.\n- It's recommended to book your ski pass online in advance to save time and avoid queues.\n\nAdditionally, Mzaar Kfardebian is another area that transforms into a ski resort during the winter months, although it is primarily known for its hiking and natural beauty in other seasons. \n\n**Practical Tips for Mzaar Kfardebian:**\n- Opening hours: Open year-round.\n- Price: Free.\n- Best seasons: Spring and summer for hiking.\n- Pack a picnic to enjoy the views.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the retrieved context and ground truth, providing details about Faraya Mzaar and mentioning Mzaar Kfardebian as another ski area. It avoids hallucination and directly addresses the question about ski resorts in Lebanon."
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "Where is Byblos Castle and what is the entry price?",
+      "ground_truth": "Byblos Castle is a medieval Crusader fortress in Byblos, Mount Lebanon. It costs $5 to enter and provides views of the Mediterranean Sea.",
+      "answer": "Byblos Castle is located in Byblos, Mount Lebanon. The entry price is $5.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the ground truth and retrieved context, providing the correct location and entry price for Byblos Castle without any hallucination."
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "What can I visit in the Qadisha Valley?",
+      "ground_truth": "Qadisha Valley is a UNESCO World Heritage Site in Bcharre, North Lebanon, known for stunning landscapes and historical monasteries. Entry is free.",
+      "answer": "In the Qadisha Valley, you can enjoy stunning landscapes and explore historical monasteries. The valley offers various hiking trails that cater to all levels of hikers, making it a great destination for outdoor enthusiasts. \n\n**Practical Tips:**\n- Respect the local monasteries and maintain the natural environment during your visit.\n- The valley is open year-round and has no entry fee. \n\n**Rating:** 4.9/5  \n**Best Seasons:** Spring and autumn.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The system answer accurately reflects the information from the retrieved context and aligns with the ground truth, providing relevant details about the Qadisha Valley."
+      }
+    },
+    {
+      "id": "Q06",
+      "question": "Tell me about the Bcharre Cedar Forest",
+      "ground_truth": "The Bcharre Cedar Forest is a UNESCO World Heritage Site in Bcharre, North Lebanon, home to some of the oldest cedar trees in the world. Entry is free.",
+      "answer": "The Bcharre Cedar Forest is a UNESCO World Heritage Site located in Bcharre, North Lebanon. It is renowned for housing some of the oldest cedar trees in the world, offering beautiful hiking trails and stunning mountain views. \n\n**Opening Hours:** Daily from 8 am to 5 pm  \n**Price:** Free entry  \n**Rating:** 4.7/5  \n**Best Seasons to Visit:** Spring and summer  \n\n**Practical Tips:** Bring a picnic to enjoy amidst the ancient cedars for a delightful experience.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the retrieved context and ground truth, providing details about the Bcharre Cedar Forest, including its UNESCO status, location, and features. It also includes practical information such as opening hours and tips, which are relevant to potential visitors."
+      }
+    },
+    {
+      "id": "Q07",
+      "question": "What is the Khalil Gibran Museum?",
+      "ground_truth": "The Khalil Gibran Museum in Bsharri, North Lebanon, is dedicated to the famous Lebanese-American poet and writer, showcasing his artworks and personal artifacts. Entry costs $5.",
+      "answer": "The Khalil Gibran Museum is dedicated to the famous Lebanese-American poet and writer Khalil Gibran. It showcases his artworks and personal artifacts and is set in a beautiful location surrounded by nature. The museum is located in Bsharri, North Lebanon. \n\n**Opening hours:** 10am-5pm daily, closed on Monday  \n**Price:** $5  \n**Rating:** 4.5/5  \n**Best seasons to visit:** spring, summer  \n**Tips:** Check for any special events or readings that may coincide with your visit.",
+      "agent_route": "attraction_agent",
+      "source_collection": "attractions",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the retrieved context and aligns with the ground truth, providing details about the museum's focus, location, entry price, and additional relevant information."
+      }
+    },
+    {
+      "id": "Q08",
+      "question": "What currency should I use in Lebanon?",
+      "ground_truth": "The Lebanese pound (LBP) is the official currency, but the US dollar (USD) is widely accepted. Tipping is 10-15% in restaurants.",
+      "answer": "In Lebanon, the official currency is the Lebanese pound (LBP). However, the US dollar (USD) is also widely accepted in many businesses. It's advisable to have cash on hand for smaller vendors, as they may not accept cards. When converting currencies, be mindful of fluctuating exchange rates.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information in the retrieved context and aligns with the ground truth regarding the currency used in Lebanon. It addresses the question directly and provides additional relevant information about cash usage."
+      }
+    },
+    {
+      "id": "Q09",
+      "question": "Which mobile carriers offer SIM cards in Lebanon?",
+      "ground_truth": "Lebanon has two mobile carriers: Touch and Alfa. SIM cards can be purchased at their stores with a passport. Data plans are affordable with good urban coverage.",
+      "answer": "In Lebanon, the main mobile carriers that offer SIM cards are Touch and Alfa. You can purchase these SIM cards at the airport, local shops, or kiosks in major cities. Remember to bring your passport for registration when buying a SIM card.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information from the retrieved context and aligns with the ground truth, providing relevant details about the mobile carriers and where to purchase SIM cards."
+      }
+    },
+    {
+      "id": "Q10",
+      "question": "How do I get around Lebanon as a tourist?",
+      "ground_truth": "You can get around via taxis, buses, rental cars, and ride apps like Bolt. Taxis require fare negotiation beforehand. Buses are economical but have irregular schedules.",
+      "answer": "As a tourist in Lebanon, you have several options for getting around:\n\n1. **Taxis**: Taxis are widely available, but it's important to agree on a fare before starting your journey. This ensures clarity and avoids any misunderstandings.\n\n2. **Buses**: Buses are an economical option, especially for longer distances. However, be aware that bus schedules can be irregular, so it's good to plan accordingly.\n\n3. **Rental Cars**: If you want to explore more remote areas, renting a car is a good choice. Keep in mind that driving can be challenging due to road conditions, so be prepared for that.\n\n4. **Ride-Sharing Apps**: In urban areas, ride-sharing apps like Bolt are popular and can be a convenient way to get around without the hassle of negotiating taxi fares.\n\nConsider your itinerary and preferences when choosing the best mode of transportation for your travels in Lebanon.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information provided in the retrieved context and ground truth, covering all transportation options without introducing inaccuracies or irrelevant details."
+      }
+    },
+    {
+      "id": "Q11",
+      "question": "Is Lebanon safe for tourists?",
+      "ground_truth": "Lebanon has generally safe areas for tourists but caution is advised near borders and during demonstrations. Keep belongings secure and follow travel advisories.",
+      "answer": "Lebanon has areas that are generally safe for tourists, but it's important to stay informed about local conditions. While many regions are welcoming and secure, you should exercise caution in areas near the borders and avoid demonstrations or large gatherings. It's advisable to keep your belongings secure and be mindful of your surroundings, especially in crowded places. Always follow local advice and stay updated on any travel advisories to ensure a safe experience.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The system answer accurately reflects the retrieved context and aligns with the ground truth, providing a comprehensive response to the question about safety in Lebanon for tourists."
+      }
+    },
+    {
+      "id": "Q12",
+      "question": "What is the best time of year to visit Lebanon?",
+      "ground_truth": "Summer (June-August) is best for beaches. Spring (March-May) and autumn (September-November) are ideal for culture and festivals. Winter (December-March) is for skiing.",
+      "answer": "The best time to visit Lebanon depends on your interests. If you're a beachgoer, the summer months from June to August are ideal, offering warm weather and vibrant coastal life. For culture enthusiasts, spring (March to May) and fall (September to November) provide pleasant weather and opportunities to experience local festivals. If you're interested in skiing, the winter season from December to March is perfect for enjoying the mountainous regions.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The system answer accurately reflects the information in the retrieved context and aligns with the ground truth regarding the best times to visit Lebanon based on different interests."
+      }
+    },
+    {
+      "id": "Q13",
+      "question": "What hiking trails are available in Lebanon?",
+      "ground_truth": "Lebanon has several hiking trails including Qadisha Valley (Moderate), Cedars of God (Easy), Mount Lebanon Trail (Difficult), Tannourine Cedar Forest (Moderate), and Ramlieh Trail (Easy).",
+      "answer": "Lebanon offers a variety of hiking trails suitable for different skill levels. Here are some notable options:\n\n1. **Qadisha Valley** - Moderate difficulty, located in North Lebanon. This area is known for its stunning scenery and historical significance.\n\n2. **Cedars of God** - Easy difficulty, located in Bsharri. This trail is famous for its ancient cedar trees and beautiful landscapes.\n\n3. **Mount Lebanon Trail** - Difficult difficulty, available at various locations. This extensive trail offers challenging hikes with breathtaking views.\n\n4. **Tannourine Cedar Forest** - Moderate difficulty, located in Tannourine. This trail features beautiful cedar forests and is a great spot for nature lovers.\n\n5. **Ramlieh Trail** - Easy difficulty, located in Mount Lebanon. This trail is suitable for beginners and offers a pleasant hiking experience.\n\nThese trails provide a mix of challenges and scenic beauty, making them great options for hiking enthusiasts visiting Lebanon.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the information provided in the retrieved context and matches the ground truth regarding the hiking trails in Lebanon. It lists the trails, their difficulties, and locations correctly, addressing the question directly."
+      }
+    },
+    {
+      "id": "Q14",
+      "question": "What cultural customs should I respect in Lebanon?",
+      "ground_truth": "Dress modestly when visiting religious sites. Greet with a handshake. Arabic phrases are appreciated. Ask permission before photographing people, especially in rural areas.",
+      "answer": "When visiting Lebanon, it's important to respect the following cultural customs:\n\n1. **Dress Modestly**: Particularly when visiting religious sites, dressing modestly is recommended to show respect for local traditions.\n\n2. **Greetings**: It's customary to greet people with a handshake. Using the local language, Arabic, can also be appreciated and shows respect for the culture.\n\n3. **Photography**: While photography is generally allowed, be cautious when taking pictures of people without their permission, especially in rural areas. Always ask first to avoid any misunderstandings.\n\n4. **Respect Local Customs**: Be mindful of local customs and traditions, as they can vary significantly across different regions and communities in Lebanon.\n\nBy adhering to these customs, you can ensure a respectful and enjoyable experience during your visit.",
+      "agent_route": "logistics_agent",
+      "source_collection": "guides",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "reasoning": "The answer accurately reflects the cultural customs mentioned in the retrieved context and aligns perfectly with the ground truth, addressing the question directly."
+      }
+    },
+    {
+      "id": "Q15",
+      "question": "What vegetarian restaurants are available in Beirut?",
+      "ground_truth": "Several Beirut restaurants offer vegetarian options including Al Falamanki (Ashrafieh), Tawlet (Mar Mikhael), and Laziz (Achrafieh) which specialize in vegetarian and vegan Lebanese cuisine.",
+      "answer": "Here are some vegetarian-friendly restaurants in Beirut:\n\n**Beirut Terrace**\n* Cuisine: International\n* Price range: upscale\n* Rating: 4.6\n* Must-try dish: Grilled Salmon\n\n**Beirut Vegetarian Delight**\n* Cuisine: Vegetarian\n* Price range: mid-range\n* Rating: 4.5\n* Must-try dish: Stuffed Grape Leaves\n\n**Laziz**\n* Cuisine: Mezze\n* Price range: mid-range\n* Rating: 4.3\n* Must-try dish: Hummus with Meat",
+      "agent_route": "restaurant_agent",
+      "source_collection": "restaurants",
+      "retrieval": {
+        "precision_at_5": null,
+        "recall_at_5": null,
+        "reciprocal_rank": null
+      },
+      "generation": {
+        "faithfulness": 0.5,
+        "correctness": 0.3,
+        "relevance": 0.8,
+        "reasoning": "The answer includes some relevant vegetarian restaurants but also lists Beirut Terrace, which is not vegetarian and suggests a dish (Grilled Salmon) that is not vegetarian. The inclusion of Beirut Vegetarian Delight is accurate, but the must-try dish listed (Stuffed Grape Leaves) is not exclusively vegetarian. Laziz is mentioned but incorrectly lists a non-vegetarian dish (Hummus with Meat). Overall, the answer partially aligns with the retrieved context but contains inaccuracies."
+      }
+    },
+    {
+      "id": "Q16",
+      "question": "Where can I eat traditional Lebanese mezze in Gemmayzeh?",
+      "ground_truth": "Gemmayzeh has several mezze restaurants. Al Falamanki is known for its authentic Lebanese mezze in a garden setting, open 24 hours. Sahtein offers a vibrant mezze atmosphere.",
+      "answer": "Here are some excellent options for traditional Lebanese mezze in Gemmayzeh:\n\n**Mayrig**\n*   Cuisine: Lebanese-Traditional\n*   Price Range: upscale\n*   Rating: 4.6\n*   Must-try dish: Mujadara\n\n**Sahtein**\n*   Cuisine: Mezze\n*   Price Range: mid-range\n*   Rating: 4.4\n*   Must-try dish: Baba Ganoush\n\n**Al Roumi**\n*   Cuisine: Lebanese-Traditional\n*   Price Range: budget\n*   Rating: 4.2\n*   Must-try dish: Shawarma",
+      "agent_route": "restaurant_agent",
+      "source_collection": "restaurants",
+      "retrieval": {
+        "precision_at_5": null,
+        "recall_at_5": null,
+        "reciprocal_rank": null
+      },
+      "generation": {
+        "faithfulness": 0.8,
+        "correctness": 0.6,
+        "relevance": 1.0,
+        "reasoning": "The answer includes relevant restaurants for traditional Lebanese mezze, but it introduces 'Al Roumi,' which is not mentioned in the retrieved context or ground truth. The ratings and must-try dishes are not verified against the ground truth, affecting correctness."
+      }
+    },
+    {
+      "id": "Q17",
+      "question": "What seafood restaurants are in Beirut?",
+      "ground_truth": "Seafood restaurants in Beirut include Seafood Market in Mar Mikhael and Port of Call in Gemmayzeh, both offering fresh catches in upscale settings.",
+      "answer": "I couldn't find any restaurants specifically categorized as \"seafood\" in Beirut.",
+      "agent_route": "restaurant_agent",
+      "source_collection": "restaurants",
+      "retrieval": {
+        "precision_at_5": null,
+        "recall_at_5": null,
+        "reciprocal_rank": null
+      },
+      "generation": {
+        "faithfulness": 0.0,
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "reasoning": "The system answer incorrectly states that no seafood restaurants were found, despite the retrieved context providing information about multiple seafood restaurants in Beirut, such as Seafood Market and Jounieh Seafood Palace."
+      }
+    },
+    {
+      "id": "Q18",
+      "question": "Plan a 3 day trip in Beirut",
+      "ground_truth": "A 3-day Beirut itinerary should cover the National Museum, Gemmayzeh district, Beirut Souks, Raouche Rocks, and include meals at traditional Lebanese restaurants.",
+      "answer": "### 3-Day Itinerary in Beirut\n\n#### Day 1: Arrival and City Exploration\n- **Morning:**\n  - Arrive at Beirut Airport.\n  - **Transport:**\n    - Take a private taxi to Beirut City Center (Estimated cost: $25, Duration: 20 minutes).\n  - Check into **Hotel Cavalier** in Hamra (Budget-friendly, $95/night).\n  \n- **Afternoon:**\n  - Explore the **National Museum of Beirut** to learn about Lebanon's rich history (Entry Fee: $5).\n  - Stroll through the **Beirut Souks** for shopping and local crafts.\n\n- **Evening:**\n  - Dinner at **Al Falamanki** for traditional Lebanese cuisine (Budget-friendly).\n  - Enjoy a leisurely walk along the **Corniche** to soak in the evening views of the Mediterranean.\n\n---\n\n#### Day 2: Cultural Immersion\n- **Morning:**\n  - Breakfast at the hotel (Breakfast included).\n  - Visit the **Mohammad Al-Amin Mosque** and the **Saint George Maronite Cathedral** to appreciate the architectural beauty.\n\n- **Afternoon:**\n  - Lunch at **Tawlet** for a taste of home-cooked Lebanese dishes (Mid-range).\n  - Visit the **Sursock Museum** to experience contemporary art.\n\n- **Evening:**\n  - Dinner at **Em Sherif** for an upscale dining experience with authentic Lebanese flavors.\n  - Optional: Catch a live performance or concert at **Beirut’s Music Hall** (Check schedule in advance).\n\n---\n\n#### Day 3: Nature and Relaxation\n- **Morning:**\n  - Breakfast at the hotel (Breakfast included).\n  - Take a day trip to **Jeita Grotto** (Entry Fee: $15, transport by private taxi recommended, estimated cost: $40 round trip).\n\n- **Afternoon:**\n  - Enjoy lunch at the **Grotto's restaurant** with views of the stunning caves.\n  - Visit the nearby **Byblos** (Jbeil) to explore ancient ruins (Entry Fee: $7).\n\n- **Evening:**\n  - Return to Beirut and have dinner at **Karam Beirut** for a casual yet delightful experience.\n  - Relax at your hotel or take a final stroll along the Corniche to reflect on your trip.\n\n---\n\n### Estimated Budget Breakdown:\n- **Accommodation:** $285 (3 nights at Hotel Cavalier)\n- **Food:** $120\n- **Transport:** $60\n- **Activities:** $45\n- **Miscellaneous:** $60\n- **Total:** $570\n\nThis itinerary provides a balanced experience of culture, history, and relaxation, making the most of your 3 days in Beirut!",
+      "agent_route": "itinerary_agent",
+      "source_collection": "templates",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 0.5,
+        "correctness": 0.7,
+        "relevance": 0.9,
+        "reasoning": "The answer provides a detailed itinerary for Beirut, which aligns with the question. However, it does not fully incorporate all elements from the ground truth, such as specific mention of Gemmayzeh district and Raouche Rocks. The retrieved context is somewhat related but focuses more broadly on Lebanon rather than specifically on Beirut."
+      }
+    },
+    {
+      "id": "Q19",
+      "question": "Plan a wine tasting weekend in the Bekaa Valley",
+      "ground_truth": "A Bekaa Valley wine weekend should include visits to Chateau Ksara and Domaine Wardy for guided wine tours and tastings, staying in a vineyard hotel.",
+      "answer": "### 3-Day Wine Tasting Weekend Itinerary in the Bekaa Valley\n\n#### Day 1: Arrival and Introduction to Bekaa Valley\n**Morning:**\n- Arrive at Beirut Airport. Choose a transport option to the city center.\n  - **Recommended Transport:** Uber / Bolt app (estimated price: $18, duration: 22 minutes).\n- Check-in at **Hotel Cavalier** (budget option, $95/night).\n- Enjoy breakfast at a nearby café.\n\n**Afternoon:**\n- Head to the Bekaa Valley (approximately 1.5-hour drive from Beirut).\n- Visit **Château Ksara**, one of the oldest wineries in Lebanon. Enjoy a guided tour and wine tasting.\n  \n**Evening:**\n- Dinner at **Bekaa Traditional Taste**.\n  - **Must-try dish:** Mujadara.\n- Return to the hotel for the night.\n\n---\n\n#### Day 2: Wine Exploration and Cultural Experience\n**Morning:**\n- Breakfast at the hotel.\n- Visit **Château Kefraya** for a vineyard tour and wine tasting experience.\n\n**Afternoon:**\n- Lunch at **Bekaa Grill Joint**.\n  - **Must-try dish:** Shish Tawook.\n- After lunch, explore the nearby **Baalbek Roman Ruins**, a UNESCO World Heritage site.\n\n**Evening:**\n- Dinner at a local restaurant or return to the hotel for a relaxed evening.\n- Optional: Enjoy a glass of wine at a local wine bar before heading back to the hotel.\n\n---\n\n#### Day 3: Scenic Views and Departure\n**Morning:**\n- Breakfast at the hotel and check out.\n- Visit **Taanayel Lake** for a scenic walk and photo opportunities.\n\n**Afternoon:**\n- Lunch at **Bekaa Lunch Spot**.\n  - **Must-try dish:** Falafel Wrap.\n- Head back to Beirut (1.5-hour drive).\n\n**Evening:**\n- Arrive in Beirut and prepare for departure.\n- Optional last-minute shopping or sightseeing in Beirut City Center before heading to the airport.\n\n---\n\n### Estimated Budget Breakdown\n- **Accommodation:** $285 (3 nights at Hotel Cavalier)\n- **Food:** $120\n- **Transport:** $60\n- **Activities:** $45\n- **Miscellaneous:** $60\n- **TOTAL:** $570 \n\nEnjoy your wine tasting weekend in the beautiful Bekaa Valley!",
+      "agent_route": "itinerary_agent",
+      "source_collection": "templates",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 0.5,
+        "correctness": 0.7,
+        "relevance": 0.8,
+        "reasoning": "The answer provides a structured itinerary for a wine tasting weekend, which aligns with the question. However, it lacks mention of Domaine Wardy, which is part of the ground truth. The transport details and hotel choice are practical but not directly related to the wine tasting aspect."
+      }
+    },
+    {
+      "id": "Q20",
+      "question": "Plan an adventure hiking trip in Lebanon for 5 days",
+      "ground_truth": "A 5-day Lebanon adventure trip should include hiking in Cedars of God, exploring Qadisha Valley, skiing at Mzaar Kfardebian, visiting Jeita Grotto, and coastal activities.",
+      "answer": "### 3-Day Adventure Hiking Trip Itinerary in Lebanon\n\n#### Day 1: Arrival in Beirut and Hiking in the Chouf Mountains\n**Morning:**\n- Arrive at Beirut Airport and take a private taxi to Beirut City Center (approx. $25, 20 minutes).\n- Check-in at **Hotel Cavalier** (budget option, $95/night, includes wifi and breakfast).\n- Breakfast at the hotel.\n\n**Afternoon:**\n- Depart for the Chouf Mountains for a hiking adventure. You can arrange a guided hike or explore the trails on your own.\n- Enjoy stunning views and lush landscapes as you hike through the area.\n\n**Evening:**\n- Return to Beirut.\n- Dinner at **Ferdinand** (popular local restaurant known for its Lebanese cuisine).\n- Overnight at Hotel Cavalier.\n\n---\n\n#### Day 2: Exploring the Cedars of God\n**Morning:**\n- Breakfast at the hotel.\n- Depart for the Cedars of God (approximately a 2-hour drive from Beirut).\n- Hike through the ancient cedar forests, a UNESCO World Heritage site.\n\n**Afternoon:**\n- Continue exploring the area, with options for short trails or relaxing in the serene environment.\n- Picnic lunch in the forest (pack a lunch or buy locally).\n\n**Evening:**\n- Return to Beirut.\n- Dinner at **Karam Beirut** (famous for its traditional Lebanese dishes).\n- Overnight at Hotel Cavalier.\n\n---\n\n#### Day 3: Jeita Grotto and Departure\n**Morning:**\n- Breakfast at the hotel.\n- Check out and head to Jeita Grotto (approximately a 20-minute drive from Beirut).\n- Explore the stunning limestone caves and take a boat ride through the underground river.\n\n**Afternoon:**\n- Enjoy lunch at **The Grotto Restaurant** nearby.\n- Return to Beirut City Center for some last-minute sightseeing or shopping.\n\n**Evening:**\n- Head back to Beirut Airport via Uber (approx. $18, 22 minutes) for your departure.\n  \n---\n\n### Estimated Budget Breakdown for 3 Days:\n- **Accommodation:** $285 ($95/night)\n- **Food:** $120\n- **Transport:** $60\n- **Activities:** $45\n- **Miscellaneous:** $60\n- **TOTAL:** $570 per person\n\nThis itinerary includes a mix of hiking adventures and cultural experiences, ensuring a memorable trip in Lebanon!",
+      "agent_route": "itinerary_agent",
+      "source_collection": "templates",
+      "retrieval": {
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "generation": {
+        "faithfulness": 0.5,
+        "correctness": 0.3,
+        "relevance": 0.4,
+        "reasoning": "The answer partially aligns with the retrieved context by mentioning outdoor activities and hiking, but it does not fully adhere to the ground truth, which specifies a 5-day itinerary and includes specific locations like the Cedars of God and Qadisha Valley. The answer only provides a 3-day itinerary and focuses on the Chouf Mountains, which is less relevant to the original request."
+      }
+    }
+  ]
+}
